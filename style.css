@@ -282,6 +282,7 @@
   .rprice .k{font-size:10px;color:var(--clear)}
   .book{display:inline-block;margin-top:6px;font-size:11.5px;color:#06251c;background:linear-gradient(180deg,var(--clear),#4fc4a4);text-decoration:none;border:0;border-radius:8px;padding:6px 11px;font-weight:700}
   .book:hover{filter:brightness(1.08)}
+  .book-alt{display:block;margin-top:4px;font-size:10.5px;color:var(--mut);text-decoration:underline}
   .book2{display:inline-block;margin-top:6px;margin-inline-start:6px;font-size:11px;color:var(--mut-2);text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:5px 9px}
   .book2:hover{border-color:var(--mut);color:var(--mut)}
   .searchrow{margin-top:14px;text-align:center}

@@ -1,3 +1,17 @@
+// כפתור ההזמנה (6.12): Aviasales עם המזהה שלנו ב-Travelpayouts (marker), כך שהזמנה
+// דרכו מזכה בעמלה; Kayak נשאר לידו כקישור קטן. במסלול פתוח (open-jaw), או כשאין
+// קוד שדה, נשאר רק הקישור הקודם.
+// דרך ההפניה של Travelpayouts (הקישור המלא מהכלי שלהם, 6.12), כדי שגם הקליק נספר אצלם
+const TP_AVIA='https://tp.media/r?campaign_id=100&marker=738641&p=4114&trs=610178&u=';
+function aviasalesLink(o,d,startISO,retISO,pax){
+  const dm=iso=>iso.slice(8,10)+iso.slice(5,7);
+  return TP_AVIA+encodeURIComponent('https://www.aviasales.com/search/'+o+dm(startISO)+d+(retISO?dm(retISO):'')+Math.max(1,Math.min(9,pax||1)));
+}
+function _bookBtns(L){
+  if(typeof L==='string') return `<a class="book" href="${L}" target="_blank" rel="noopener">הזמן ←</a>`;
+  return `<a class="book" href="${L.avia}" target="_blank" rel="noopener sponsored" title="Aviasales · קישור שותפים, בלי תוספת למחיר">הזמן ←</a>`
+    + `<a class="book-alt" href="${L.kayak}" target="_blank" rel="noopener">או ב-Kayak</a>`;
+}
 function flightCard(w,fl,dest,kLink,oneway,isBest){
   const stopTxt = fl.stops===0?'ישיר':(fl.stops!=null?fl.stops+' עצירות':'');
   const carrName = fl.carrier||'';
@@ -34,7 +48,7 @@ function flightCard(w,fl,dest,kLink,oneway,isBest){
       ${fl.altPrice!=null?`<div class="ralt">זול יותר עם עצירה: ${curFmt(Math.round(fl.altPrice/STATE.adults))}${STATE.adults>1?' לאחד':''}</div>`:''}
       ${verdict}
     </div>
-    <div class="fc-price">${priceBlock}<a class="book" href="${kLink}" target="_blank" rel="noopener">הזמן ←</a></div>
+    <div class="fc-price">${priceBlock}${_bookBtns(kLink)}</div>
   </div>`;
 }
 // A CITY entry flagged .ski holds resort names (for ski discovery). For a regular flight
@@ -79,6 +93,9 @@ function windowCard(w,rank,dest){
     const _lbl=(STATE.destLabel||(CITY[dest]&&CITY[dest].he)||dest).split(' · ')[0];
     kLink = `https://www.google.com/travel/flights?q=${encodeURIComponent('flights from '+_O+' to '+_lbl+' on '+w.start+(oneway?'':(' returning '+w.ret)))}`;
   }
+  // ההזמנה עצמה דרך Aviasales, כשיש שני קודי שדה ואין מסלול פתוח
+  if(_iata && /^[A-Z]{3}$/.test(_O) && !(STATE.openJaw&&STATE.outAirport&&LAST&&LAST.oj))
+    kLink = { avia: aviasalesLink(_O,_iata,w.start,oneway?null:w.ret,STATE.adults), kayak: kLink };
   // header context tags (per window, not per flight)
   const headTags=[];
   if(w._motzei) headTags.push('<span class="rtg crit motzei">🌙 מוצאי שבת</span>');
@@ -141,7 +158,7 @@ function windowCard(w,rank,dest){
         cards = `<div class="fcard"><div class="fc-main"><div class="fc-carrier"><span class="skel skel-logo"></span><span class="skel skel-line"></span></div><div class="fc-times" style="color:var(--mut-2)"><span class="skel skel-line sm"></span></div></div><div class="fc-price"><div class="v"><span class="skel skel-price"></span></div></div></div>`;
       }
     } else {
-    cards = `<div class="fcard"><div class="fc-main"><div class="fc-times" style="color:var(--mut-2)">לא נמצא מחיר כרגע — ייתכן תקלת רשת רגעית.</div>${fallbackV}<div style="margin-top:7px"><span class="c on" data-act="rerun" style="font-size:11px;padding:3px 11px">↻ נסה שוב</span></div></div><div class="fc-price"><div class="v" style="font-size:16px;color:var(--mut-2)">—</div><div class="k">בקישור</div><a class="book" href="${kLink}" target="_blank" rel="noopener">הזמן ←</a></div></div>`;
+    cards = `<div class="fcard"><div class="fc-main"><div class="fc-times" style="color:var(--mut-2)">לא נמצא מחיר כרגע — ייתכן תקלת רשת רגעית.</div>${fallbackV}<div style="margin-top:7px"><span class="c on" data-act="rerun" style="font-size:11px;padding:3px 11px">↻ נסה שוב</span></div></div><div class="fc-price"><div class="v" style="font-size:16px;color:var(--mut-2)">—</div><div class="k">בקישור</div>${_bookBtns(kLink)}</div></div>`;
     }
   }
   // בלוק השילובים — מקופל כברירת מחדל, נפתח בלחיצה
@@ -177,7 +194,7 @@ function windowCard(w,rank,dest){
     ${hiddenLine}
     <div class="wgfoot">
       ${showCmp?`<span class="cmpbtn" data-cmp="${w.start}|${w.ret}">⇄ השווה שדות חזרה</span>`:''}
-      <a class="allflights" href="${kLink}" target="_blank" rel="noopener" title="חלק מהטיסות (כמו Wizz ישיר במחיר בינוני) לא תמיד מוחזרות ע&quot;י ה-API — כאן תראה את כולן">🔎 כל הטיסות במסלול ←</a>
+      <a class="allflights" href="${typeof kLink==='string'?kLink:kLink.avia}" target="_blank" rel="noopener" title="חלק מהטיסות (כמו Wizz ישיר במחיר בינוני) לא תמיד מוחזרות ע&quot;י ה-API — כאן תראה את כולן">🔎 כל הטיסות במסלול ←</a>
     </div>
   </div>`;
 }
