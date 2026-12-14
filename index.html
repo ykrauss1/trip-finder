@@ -15,7 +15,7 @@
 /* ================= גרסת מטמון =================
    בכל פעם שמעדכנים קובץ JS או CSS — מעלים כאן את המספר ב-1 ושומרים.
    זה כל מה שצריך: כל הדפדפנים יביאו מיד את הקבצים החדשים. */
-var APP_VER = '73';
+var APP_VER = '74';
 document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
 // בדיקת-גרסה: אם נטענה גרסה מהמטמון בעוד שבשרת יש חדשה יותר — טען מחדש פעם אחת (עם עוקף-מטמון)
 (function(){ try{
@@ -109,5 +109,36 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
   }
 })();
 </script>
+<!-- Shabbat is always the two candles on their candlesticks (Yossi, 14.12):
+     the 🕯️ characters drew four candles on some phones. Every 🕯️ or 🕯️🕯️
+     the page shows becomes this drawing (the same as CerviniaLive's). -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="ico-candle" viewBox="0 0 128 128"><path d="M44 10 C53 24 52 32 44 38 C36 32 35 24 44 10 Z" fill="#f59a0b"/><path d="M44 19 C49 27 48 32 44 36 C40 32 39 27 44 19 Z" fill="#ffd95c"/><rect x="37" y="38" width="14" height="26" fill="#fbf4e2"/><rect x="45" y="38" width="6" height="26" fill="#e7dcc2"/><path d="M32 64 h24 l-5 9 h-14 Z" fill="#c6cfda"/><rect x="40" y="73" width="8" height="28" fill="#c6cfda"/><ellipse cx="44" cy="85" rx="8" ry="5.5" fill="#aeb9c6"/><path d="M28 113 h32 l-7 -12 h-18 Z" fill="#aeb9c6"/><path d="M84 10 C93 24 92 32 84 38 C76 32 75 24 84 10 Z" fill="#f59a0b"/><path d="M84 19 C89 27 88 32 84 36 C80 32 79 27 84 19 Z" fill="#ffd95c"/><rect x="77" y="38" width="14" height="26" fill="#fbf4e2"/><rect x="85" y="38" width="6" height="26" fill="#e7dcc2"/><path d="M72 64 h24 l-5 9 h-14 Z" fill="#c6cfda"/><rect x="80" y="73" width="8" height="28" fill="#c6cfda"/><ellipse cx="84" cy="85" rx="8" ry="5.5" fill="#aeb9c6"/><path d="M68 113 h32 l-7 -12 h-18 Z" fill="#aeb9c6"/></symbol></svg>
+<script>
+(function(){
+  var RE=/(?:\ud83d\udd6f\ufe0f?\s?){1,2}/;
+  function sweep(root){
+    if(!root) return;
+    var tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+      var p=n.parentNode&&n.parentNode.nodeName;
+      if(/^(SCRIPT|STYLE|TEXTAREA|OPTION|TITLE)$/.test(p||'')) return NodeFilter.FILTER_REJECT;
+      return n.nodeValue.indexOf('\ud83d\udd6f')>=0?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_SKIP;}}),list=[],n;
+    while((n=tw.nextNode())) list.push(n);
+    list.forEach(function(tn){
+      var parts=tn.nodeValue.split(new RegExp(RE.source,'g')),f=document.createDocumentFragment();
+      parts.forEach(function(t,i){
+        if(i){var w=document.createElementNS('http://www.w3.org/2000/svg','svg');w.setAttribute('viewBox','0 0 128 128');w.setAttribute('class','ico-cnd');w.setAttribute('aria-hidden','true');
+          var u=document.createElementNS('http://www.w3.org/2000/svg','use');u.setAttribute('href','#ico-candle');w.appendChild(u);f.appendChild(w);f.appendChild(document.createTextNode(' '));}
+        if(t) f.appendChild(document.createTextNode(t));
+      });
+      tn.parentNode.replaceChild(f,tn);
+    });
+  }
+  var busy=false;
+  new MutationObserver(function(){ if(busy) return; busy=true; try{ sweep(document.body); } finally { busy=false; } })
+    .observe(document.body,{childList:true,subtree:true,characterData:true});
+  sweep(document.body);
+})();
+</script>
+<style>.ico-cnd{width:1.25em;height:1.25em;vertical-align:-0.25em;display:inline-block}</style>
 </body>
 </html>
