@@ -539,3 +539,9 @@ details.fc-v>.rcrit{margin-top:0}
 /* the sticky header folds to the search row while scrolling */
 .topstick.compact .brand,.topstick.compact .popcities,.topstick.compact .barhead{display:none}
 .topstick.compact .sbar{margin-top:8px}
+
+.brandtag .brand2{color:#E3B341;font-weight:700;letter-spacing:.2px}
+/* the header folded while scrolling: no empty band under the search row */
+.topstick.compact{padding-bottom:8px}
+.topstick.compact .panel{margin:0;padding-top:0;padding-bottom:0}
+.topstick.compact .sbar{margin-bottom:0}

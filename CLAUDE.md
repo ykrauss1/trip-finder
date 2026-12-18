@@ -1,4 +1,4 @@
-# Kosher Fly (trip-finder): notes for every chat that works on this repository
+# Trip Finder / Kosher Fly (trip-finder): notes for every chat that works on this repository
 
 Yossi works in several Claude chats at once. They share this repository, not their
 conversations. Read this file and `git log` before changing anything, and add a line
@@ -13,6 +13,8 @@ here when you set up something the other chats must know.
   js/08-ui-cards.js) and the multi-destination / ski scan (card() in js/10-main.js). A change to
   one usually needs the other too.
 - Write to Yossi in Hebrew. Do not remove a feature without agreeing it with him first.
+- Two dates in Hebrew text read right to left: departure first (on the right), "←", then the return.
+  Wrap each date in <bdi>; a wrapper with no Hebrew letters needs dir="rtl", or it runs left to right.
 
 ## Look (Dec 2026, Yossi approved the design canvas "Kosher Fly · עיצוב חדש")
 - Light theme: the colour variables in style.css :root, plus the "Light theme overrides" block at
@@ -29,3 +31,8 @@ here when you set up something the other chats must know.
 ## Data
 - Google Flights (DataCrawler google-flights2 on RapidAPI) through the Supabase function
   Flights-gflights is the only source; the Skyscanner subscription was cancelled.
+
+## Name (18.12.2026)
+- Two names, one site: "Trip Finder" first (for everyone), "Kosher Fly" second (for those who keep
+  Shabbat). The header, <title>, meta description and the JSON-LD alternateName carry both.
+  A logo for Trip Finder is coming from Yossi.

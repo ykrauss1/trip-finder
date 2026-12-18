@@ -152,9 +152,10 @@ function destDisplayName(){
 const POPULAR=[['BUH','בוקרשט'],['ATH','אתונה'],['SKG','סלוניקי'],['LCA','לרנקה'],['TBS','טביליסי'],['BCN','ברצלונה'],['BUD','בודפשט'],['JFK','ניו יורק'],['MXP','מילאנו'],['CDG','פריז'],['FCO','רומא'],['PRG','פראג']];
 function tripTypeLabel(){ return ({round:'⇄ הלוך-חזור',oneway:'→ כיוון אחד',openjaw:'↩ חזרה מעיר אחרת'})[STATE.openJaw?'openjaw':STATE.tripType]; }
 function _fmtHeShort(iso){ if(!iso)return '—'; const p=iso.split('-'); return (+p[2])+'.'+(+p[1]); } // בלי שנה
-function _datePair(sep){ // שני התאריכים במלואם, כולל שנה; עטוף LTR כדי שהחץ יזרום יציאה→חזרה
+function _datePair(sep){ // שני התאריכים במלואם, כולל שנה. Dec 2026 (Yossi): in Hebrew the
+  // departure reads first, on the right, and the arrow points left to the return.
   const a=STATE.fromDate, b=STATE.toDate;
-  return `<span dir="ltr">${_fmtHe(a)} ${sep} ${_fmtHe(b)}</span>`;
+  return `<bdi>${_fmtHe(a)}</bdi> ${sep==='→'?'←':sep} <bdi>${_fmtHe(b)}</bdi>`;
 }
 function _dateFieldVal(){
   if(STATE.tripType==='oneway') return _fmtHe(STATE.fromDate);
@@ -217,7 +218,7 @@ function searchBarHtml(){
   const _skiMode = STATE.destination==='SKI';
   const dtField = _skiMode
     ? `<div class="sfield dtfld" data-act="toggle" title="אורך הטיול ותאריך ההתחלה נקבעים בכוונון"><label>עונה</label><span class="sval"><bdi>⛷️ ינו׳–פבר׳ · ${STATE.skiNights} לילות</bdi></span></div>`
-    : `<div class="sfield dtfld ${p==='dates'?'active':''}" data-act="sbpop" data-v="dates"><label>${STATE.tripType==='oneway'?'תאריך יציאה':'תאריכים'}</label><span class="sval"><bdi>${_dateFieldVal()}</bdi></span>${p==='dates'?`<div class="spop wide" onclick="event.stopPropagation()">${datePopBody()}</div>`:''}</div>`;
+    : `<div class="sfield dtfld ${p==='dates'?'active':''}" data-act="sbpop" data-v="dates"><label>${STATE.tripType==='oneway'?'תאריך יציאה':'תאריכים'}</label><span class="sval"><bdi dir="rtl">${_dateFieldVal()}</bdi></span>${p==='dates'?`<div class="spop wide" onclick="event.stopPropagation()">${datePopBody()}</div>`:''}</div>`;
   // passengers
   const pxField=`<div class="sfield paxfld ${p==='pax'?'active':''}" data-act="sbpop" data-v="pax"><label>נוסעים</label><span class="sval"><bdi>${paxSummary()}</bdi></span>${p==='pax'?`<div class="spop" onclick="event.stopPropagation()">${_paxRow('adults','מבוגרים','16+',1,9)}${_paxRow('children','ילדים','2–15',0,8)}${_paxRow('infants','תינוקות','0–2',0,Math.max(1,+STATE.adults))}<div class="paxdone" data-act="sbclose">סיום</div></div>`:''}</div>`;
   const go=`<button class="sgo" data-act="go">🔍 חפש טיסות</button>`;
@@ -286,7 +287,7 @@ function renderPanel(){
   let timeName='';
   if(ski) timeName='עונת סקי';
   else if(STATE.dateMode==='month') timeName=monthsDisplay()+` · ${lenName} · ${dowName}`;
-  else if(STATE.dateMode==='exact') timeName=`<span dir="ltr">${_fmtHe(STATE.fromDate)} → ${_fmtHe(STATE.toDate)}</span>${STATE.flexDays>0?` · ±${STATE.flexDays}`:''}`;
+  else if(STATE.dateMode==='exact') timeName=`<bdi>${_fmtHe(STATE.fromDate)}</bdi> ← <bdi>${_fmtHe(STATE.toDate)}</bdi>${STATE.flexDays>0?` · ±${STATE.flexDays}`:''}`;
   else timeName=`${STATE.fromDate}–${STATE.toDate} · ${lenName} · ${dowName}`;
   const summaryLine=`<b>${destName}</b> · ${STATE.tripType==='oneway'?'<bdi>'+_fmtHe(STATE.fromDate)+'</bdi> · כיוון אחד':timeName} · <bdi>${STATE.adults} נוסעים</bdi>${ski?'':' · '+shabName}${maxStopsVal()===0?' · ישיר':(maxStopsVal()===1?' · עד 1 עצירה':' · עד 2 עצירות')}`;
   document.getElementById('panel').innerHTML=`<div class="panel">

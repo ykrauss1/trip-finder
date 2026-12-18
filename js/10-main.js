@@ -587,7 +587,7 @@ async function _runSearch(){
       if(specific && STATE.openJaw && STATE.outAirport){
         const d=LAST_OJ_DIST;
         const drv=d?`כ-${d.km} ק״מ · ${Math.floor(d.mins/60)}ש׳${d.mins%60?(' '+(d.mins%60)+'ד׳'):''} נהיגה`:'מרחק נהיגה לא זמין לזוג זה';
-        ojNote=` · <span style="color:var(--clear)">✈ טיסה פתוחה: ${I.destination}→${STATE.outAirport} · ${drv}</span>`;
+        ojNote=` · <span style="color:var(--clear)">✈ טיסה פתוחה: <bdi>${I.destination}</bdi> ← <bdi>${STATE.outAirport}</bdi> · ${drv}</span>`;
       }
       const totalCount = specific && allWindows ? allWindows.length : ranked.length;
       const metaBase=`${totalCount} ${lbl}${note} · ${rankNote}${ojNote}${diagNote}${fltNote}`;
