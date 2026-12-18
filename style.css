@@ -573,3 +573,29 @@ details.fc-v>div.rcrit .rtg.shabv-soft::before{background:#6F86A6}
 details.fc-v>div.rcrit .rtg.shabv-note::before,details.fc-v>div.rcrit .rtg.destv-note::before,details.fc-v>div.rcrit .rtg.destv-good::before{background:#7B5BD0}
 details.fc-v>div.rcrit .rtg.shabv-tight::before,details.fc-v>div.rcrit .rtg.destv-tight::before{background:#D99A13}
 details.fc-v>div.rcrit .rtg.shabv-bad::before,details.fc-v>div.rcrit .rtg.destv-bad::before{background:#D93A2B}
+/* Phone header (18.12): logo and the switches on one line, the Kosher Fly line under them */
+@media (max-width:600px){
+  .brand{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:3px 8px;padding-top:2px}
+  .brandl{display:contents}
+  .brandl h1{grid-column:1;grid-row:1}
+  .brandr{grid-column:2;grid-row:1;justify-self:end;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+  .brandr .hebdate:empty{display:none}
+  .brandtag{grid-column:1/-1;grid-row:2;font-size:11.5px}
+  .brand h1.logoh img{height:30px}
+  .langsw{font-size:11px} .langsw a{padding:2px 7px}
+  .provbtn{padding:4px 8px;font-size:10px}
+  .topstick .panel{padding-top:4px;margin-top:4px}
+  .topstick .sbar{margin-top:6px}
+}
+/* Kosher Fly as a second mark, not a sentence (Yossi 18.12): a gold pill with
+   the candles, a thin divider, the line after it; a hairline under the header. */
+.brandtag{display:inline-flex;align-items:center;gap:8px}
+.brandtag .brand2{display:inline-flex;align-items:center;gap:4px;font-family:'Rubik',sans-serif;font-weight:800;font-size:13px;letter-spacing:.3px;color:#F0C552;background:rgba(227,179,65,.13);border:1px solid rgba(227,179,65,.5);border-radius:999px;padding:2px 10px 2px 8px;line-height:1.3}
+.brandtag .brand2 .ico-cnd{width:1.1em;height:1.1em;vertical-align:0}
+.brandtag .btsep{width:1px;height:14px;background:rgba(255,255,255,.25)}
+.brand{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:8px}
+@media (max-width:600px){ .brandtag{font-size:11.5px;gap:7px;margin-top:2px} .brandtag .brand2{font-size:12px} }
+/* Kosher Fly right under the Trip Finder logo, smaller (Yossi 18.12) */
+.brandl{flex-direction:column;align-items:flex-start;gap:4px}
+.brandtag{font-size:11.5px;gap:7px}
+.brandtag .brand2{font-size:11.5px;padding:1px 9px 1px 7px}

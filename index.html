@@ -36,7 +36,7 @@ if(TF_LANG==='en'){ document.documentElement.lang='en'; document.documentElement
 /* ================= גרסת מטמון =================
    בכל פעם שמעדכנים קובץ JS או CSS — מעלים כאן את המספר ב-1 ושומרים.
    זה כל מה שצריך: כל הדפדפנים יביאו מיד את הקבצים החדשים. */
-var APP_VER = '80';
+var APP_VER = '81';
 document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
 // בדיקת-גרסה: אם נטענה גרסה מהמטמון בעוד שבשרת יש חדשה יותר — טען מחדש פעם אחת (עם עוקף-מטמון)
 (function(){ try{
@@ -56,7 +56,7 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
   <header class="brand">
     <div class="brandl">
       <h1 dir="ltr" class="logoh"><img src="img/logo-h.png" alt="Trip Finder" width="113" height="34"></h1>
-      <span class="brandtag"><b dir="ltr" class="brand2">Kosher Fly</b> · הטיסה שלך מסונכרנת כהלכה</span>
+      <span class="brandtag"><b dir="ltr" class="brand2"><svg class="ico-cnd" viewBox="0 0 128 128" aria-hidden="true"><use href="#ico-candle"/></svg>Kosher Fly</b><span class="btsep"></span>הטיסה שלך מסונכרנת כהלכה</span>
     </div>
     <div class="brandr">
       <div class="hebdate" id="hebdate">טוען תאריך עברי…</div>
