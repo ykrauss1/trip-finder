@@ -40,6 +40,7 @@ function L(he,en){ return TF_EN ? en : he; }
   function par(core){ return core.replace(/(פרשת|פרשה|בחו״ל:)\s+([א-ת ]+?)(?:[\u05BE\-]([א-ת ]+?))?(?=$|\s*[·,)]|\s+[^\u05D0-\u05EA])/g,function(all,w,a,b){ a=a.trim(); if(!PAR[a]) return all; return w+' '+PAR[a]+(b&&PAR[b.trim()]?'-'+PAR[b.trim()]:''); }); }
   function one(core){
     if(!HEB.test(core)) return core;
+    if(PAR[core]) return PAR[core];
     if(core.indexOf('פרשת')>=0||core.indexOf('בחו״ל:')>=0){ core=par(core); }
     if(Object.prototype.hasOwnProperty.call(TF_DICT,core)) return TF_DICT[core];
     var toks=[], key=core.replace(TOK,function(t){ toks.push(t); return '#'; });

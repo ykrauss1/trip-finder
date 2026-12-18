@@ -11,6 +11,14 @@ var TF_DICT={
 "יחד":"together","# נוסעים":"# passengers","הבחירה נשמרת אוטומטית":"The choice is saved","מקום חד":"somewhere ne","צאת רגיל":"regular end","עד":"up to",
 "או ב-":"or on ","לא תמיד מוחזרות ע\"י ה-":"are not always returned by ","ערב שבת פרשת #":"Erev Shabbat, Parashat #","פרשת #":"Parashat #","שבת פרשת #":"Shabbat, Parashat #","פרשת השבוע: #":"This week's parasha: #",
 "מ-":"from ","ב-":"on ","ל-":"to ","עד ה-":"until ",
+
+/* ---- seen on the live site, 18.12 ---- */
+"ליביניו":"Livigno","כיוונון אונליין":"Live settings","גמישות #ימים":"flexibility # days","לפי החברה":"by airline","ניתן לעדכן":"can be changed",
+"הוסף חברה":"add an airline","ברירת מחדל":"default","תקופות":"Periods","לא":"no","להעדיף":"prefer","מטבע":"Currency","סדר החלונות":"Window order",
+"התאמה":"best match","תאריך":"date","מיון טיסות":"Sort flights",
+"ייתכן שקיימות טיסות נוספות שאינן מוחזרות ע\"י המקור":"There may be more flights the source doesn't return",
+"במיוחד חברות קטנות או לואו-קוסט":"especially small or low-cost airlines","כמו":"like","בכל תוצאה":"in every result",
+"כל הטיסות במסלול» מוביל לרשימה המלאה":"All flights on this route\u201d leads to the full list","הצג עוד תוצאות":"Show more results","נותרו":"left",
 /* ---- header, footer ---- */
 "הטיסה שלך מסונכרנת כהלכה":"your flight, in sync with halacha",
 "טוען תאריך עברי…":"Loading the Hebrew date…",
