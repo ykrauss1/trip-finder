@@ -36,7 +36,7 @@ if(TF_LANG==='en'){ document.documentElement.lang='en'; document.documentElement
 /* ================= גרסת מטמון =================
    בכל פעם שמעדכנים קובץ JS או CSS — מעלים כאן את המספר ב-1 ושומרים.
    זה כל מה שצריך: כל הדפדפנים יביאו מיד את הקבצים החדשים. */
-var APP_VER = '82';
+var APP_VER = '83';
 document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
 // בדיקת-גרסה: אם נטענה גרסה מהמטמון בעוד שבשרת יש חדשה יותר — טען מחדש פעם אחת (עם עוקף-מטמון)
 (function(){ try{
@@ -60,8 +60,9 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
     </div>
     <div class="brandr">
       <div class="hebdate" id="hebdate">טוען תאריך עברי…</div>
+      <span id="tfAuth" class="authwrap"></span>
       <span class="langsw"><a href="?lang=he" onclick="tfSetLang('he');return false" class="lhe">עברית</a><a href="?lang=en" onclick="tfSetLang('en');return false" class="len" dir="ltr">English</a></span>
-      <button id="provBtn" type="button" onclick="tfToggleProvider()" title="החלפת ספק נתוני הטיסות (להשוואה). הבחירה נשמרת אוטומטית." class="provbtn">מקור: Skyscanner (ישן)</button>
+      <button id="provBtn" type="button" onclick="tfToggleProvider()" title="החלפת ספק נתוני הטיסות (להשוואה). הבחירה נשמרת אוטומטית." class="provbtn" style="display:none">מקור: Skyscanner (ישן)</button>
     </div>
   </header>
 
@@ -122,7 +123,7 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
    async=false שומר על סדר הרצה זהה לתגים סטטיים. */
 (function(){
   var av=document.getElementById('appver'); if(av) av.textContent=APP_VER;
-  var files=(TF_LANG==='en'?['00-i18n-en']:[]).concat(['00-i18n','01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main']);
+  var files=(TF_LANG==='en'?['00-i18n-en']:[]).concat(['00-i18n','01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main','11-auth']);
   for(var i=0;i<files.length;i++){
     var s=document.createElement('script');
     s.src='js/'+files[i]+'.js?v='+APP_VER;

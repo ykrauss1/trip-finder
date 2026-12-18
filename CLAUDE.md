@@ -46,3 +46,10 @@ here when you set up something the other chats must know.
   the code needs a line in the dictionary.
 - CerviniaLive passes &lang=en|he in kosherFlyUrl.
 - Logo: img/logo-h.png (header), img/icon-*.png (favicon, apple-touch, og:image), from Yossi (Gemini).
+
+## Sign-in (18.12.2026, v83)
+- js/11-auth.js: same Supabase project as CerviniaLive. Google (button only when the provider is on,
+  read from /auth/v1/settings) or a CerviniaLive username+password (rpc cl_login_email).
+  Signed in, saved searches sync to table tf_saved (one row per user, RLS own row) via persistSaved.
+  SQL in cervinia-data/supabase/sql/cl_google.sql.
+- The data-source button (provBtn) shows only with ?dev=1 (remembered in localStorage tf_dev).

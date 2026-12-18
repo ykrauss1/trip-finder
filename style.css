@@ -599,3 +599,26 @@ details.fc-v>div.rcrit .rtg.shabv-bad::before,details.fc-v>div.rcrit .rtg.destv-
 .brandl{flex-direction:column;align-items:flex-start;gap:4px}
 .brandtag{font-size:11.5px;gap:7px}
 .brandtag .brand2{font-size:11.5px;padding:1px 9px 1px 7px}
+/* sign-in (Dec 2026) */
+.authwrap{display:inline-flex}
+.authbtn{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff;border-radius:16px;padding:3px 11px;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;line-height:1.4}
+.authbtn:hover{background:rgba(255,255,255,.1)}
+.authbtn.on{padding:2px 10px 2px 3px}
+html[dir=rtl] .authbtn.on{padding:2px 3px 2px 10px}
+.authbtn img{width:20px;height:20px;border-radius:50%}
+.authbtn span{max-width:110px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.authmodal{position:fixed;inset:0;background:rgba(10,20,40,.55);display:none;align-items:center;justify-content:center;z-index:10000;padding:16px}
+.authbox{position:relative;background:#fff;color:#13233A;border-radius:16px;padding:22px 20px 18px;width:100%;max-width:360px;box-shadow:0 18px 50px rgba(0,0,0,.3)}
+.authbox h3{margin:0 0 4px;font-size:18px}
+.authsub{margin:0 0 12px;color:#5B6B82;font-size:13px}
+.authx{position:absolute;top:10px;inset-inline-end:10px;border:none;background:#F1F4F8;border-radius:50%;width:30px;height:30px;cursor:pointer;color:#44546B}
+.gbtn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;padding:10px;border:1px solid #D5DCE6;border-radius:10px;background:#fff;color:#1F2A3A;font-weight:600;font-size:14px;cursor:pointer;font-family:inherit}
+.gbtn:hover{background:#F6F8FB}
+.author{display:flex;align-items:center;gap:10px;margin:14px 0;color:#8A99AE;font-size:12px}
+.author::before,.author::after{content:"";flex:1;height:1px;background:#E3E8EF}
+.authlbl{font-size:12.5px;font-weight:600;color:#44546B;margin-bottom:6px}
+.authin{display:block;width:100%;box-sizing:border-box;margin-bottom:8px;padding:9px 11px;border:1px solid #D5DCE6;border-radius:9px;font-size:14px;font-family:inherit}
+.authgo{width:100%;padding:10px;border:none;border-radius:10px;background:#1D4ED8;color:#fff;font-weight:700;font-size:14px;cursor:pointer;font-family:inherit}
+.authgo.alt{background:#F1F4F8;color:#13233A}
+.authmsg{min-height:18px;margin-top:8px;font-size:12.5px;color:#B42318}
+.authsmall{margin:6px 0 0;font-size:12px;color:#5B6B82}
