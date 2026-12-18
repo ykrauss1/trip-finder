@@ -222,7 +222,7 @@ function plannerCard(w,i){
   return `<div class="wgroup${w._motzei?' motzei':''}">
     <div class="wghead">
       <span class="wgrank">${w._motzei?'🌙':i+1}</span>
-      <div class="wgttl"><b><bdi>${fmt(w.start)}</bdi> → <bdi>${fmt(w.ret||w.start)}</bdi></b> · <bdi>${w.nights} לילות</bdi></div>
+      <div class="wgttl"><b><bdi>${fmt(w.start)}</bdi> ← <bdi>${fmt(w.ret||w.start)}</bdi></b> · <bdi>${w.nights} לילות</bdi></div>
       ${headTags.length?`<div class="rcrit wghtags">${headTags.join('')}</div>`:''}
     </div>
     ${calTags.length?`<div class="rtags">${calTags.join('')}</div>`:''}${w.band?bandHtml(w.band):''}
@@ -778,6 +778,15 @@ function _syncTopH(){
   document.documentElement.style.setProperty('--toph', (tall ? 0 : h)+'px');
 }
 window.addEventListener('resize',_syncTopH);
+// Dec 2026: while scrolling down the results, the header folds to the search
+// row alone; back near the top it opens again. Two thresholds, so folding
+// (which shortens the page above) cannot flip it back and forth.
+window.addEventListener('scroll',()=>{
+  const t=document.getElementById('topstick'); if(!t||t.classList.contains('unstick')) return;
+  const y=window.scrollY||0, c=t.classList.contains('compact');
+  if(!c && y>220){ t.classList.add('compact'); _syncTopH(); }
+  else if(c && y<40){ t.classList.remove('compact'); _syncTopH(); }
+},{passive:true});
 setInterval(_syncTopH,800);   // שורת החיפוש משנה גובה כשהצ'יפים נשברים לשורה נוספת
 _syncTopH();
 

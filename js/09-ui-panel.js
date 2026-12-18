@@ -73,7 +73,7 @@ function rangeCalendarHtml(){
   const todayISO=new Date().toISOString().slice(0,10);
   const range= oneway
     ? `<div class="daterange" data-cal="toggle"><span class="drlab">יציאה</span><b>${_fmtHe(STATE.fromDate)}</b><span class="caledit">📅 ${STATE.calOpen?'סגור':'בחר בלוח'}</span></div>`
-    : `<div class="daterange" data-cal="toggle"><span class="drlab">יציאה</span><b>${_fmtHe(STATE.fromDate)}</b><span class="arr">→</span><span class="drlab">חזרה</span><b>${_fmtHe(STATE.toDate)}</b><span class="caledit">📅 ${STATE.calOpen?'סגור':'בחר בלוח'}</span></div>`;
+    : `<div class="daterange" data-cal="toggle"><span class="drlab">יציאה</span><b>${_fmtHe(STATE.fromDate)}</b><span class="arr">←</span><span class="drlab">חזרה</span><b>${_fmtHe(STATE.toDate)}</b><span class="caledit">📅 ${STATE.calOpen?'סגור':'בחר בלוח'}</span></div>`;
   if(!STATE.calOpen) return range;
   const heb=!!STATE.calHeb;
   const toggle=`<div class="calmode"><span class="c ${heb?'':'on'}" data-cal="greg">לועזי</span><span class="c ${heb?'on':''}" data-cal="heb">עברי ✡︎</span></div>`;
@@ -280,7 +280,7 @@ function renderPanel(){
     : '';
   const destName = destDisplayName();
   const _sd=_dowSel();
-  const dowName = (!_sd?'כל יום':_sd.map(d=>DOW_FULL[d]).join('/'))+(STATE.flexEndDows&&STATE.flexEndDows.length?' → '+STATE.flexEndDows.map(d=>DOW_FULL[d]).join('/'):'');
+  const dowName = (!_sd?'כל יום':_sd.map(d=>DOW_FULL[d]).join('/'))+(STATE.flexEndDows&&STATE.flexEndDows.length?' ← '+STATE.flexEndDows.map(d=>DOW_FULL[d]).join('/'):'');
   const shabName = ({any:'שבת: לא משנה',none:'בלי שבת',away:'שבת ביעד'})[STATE.flexShabbat];
   const lenName = STATE.flexNights==='any'?'כל אורך':String(STATE.flexNights).replace('-','–')+' לילות';
   let timeName='';

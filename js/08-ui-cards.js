@@ -29,13 +29,25 @@ function flightCard(w,fl,dest,kLink,oneway,isBest){
   // layover detail: airport code + wait time (e.g. "FCO 1ש55ד")
   const _loTxt=ls=>(Array.isArray(ls)&&ls.length)?ls.map(l=>`${l.code}${l.min?` ${_durFmt(l.min)}`:''}`).join(' · '):'';
   const _outLo=_loTxt(fl.outLayovers), _backLo=_loTxt(fl.backLayovers);
-  const times = oneway ? (fl.outDep?`טיסה ${fl.outDep}–${fl.outArr}`:'') : ((fl.outDep&&fl.backDep)?`הלוך ${fl.outDep}–${fl.outArr} · חזור ${fl.backDep}–${fl.backArr}`:'');
-  // readable, spaced detail line (duration + layover) — kept off the cramped times line
-  const _leg=(label,dur,lo)=> (dur||lo) ? `<span class="fc-leg">${label?`<b>${label}</b> `:''}${dur?`⏱ ${dur}`:''}${dur&&lo?' · ':''}${lo?`עצירה ${lo}`:''}</span>` : '';
-  const detail = oneway ? _leg('',_dOut,_outLo) : `${_leg('הלוך',_dOut,_outLo)}${_leg('חזור',_dBack,_backLo)}`;
+  // Dec 2026 (new look): the two directions side by side, each as
+  // departure — duration and stops — arrival, like the big engines show them.
+  const _legRow=(label,dep,arr,dur,lo,n)=>{
+    if(!dep&&!arr) return '';
+    const st = lo ? `עצירה ${lo}` : (n===0||fl.stops===0 ? 'ישיר' : '');
+    return `<div class="fc-legrow"><span class="fc-ll">${label}</span><b class="fc-t">${dep||''}</b><span class="fc-mid"><span class="fc-dur"><bdi>${dur||''}</bdi></span><span class="fc-line"></span><span class="fc-st${lo?' stop':''}">${st}</span></span><b class="fc-t">${arr||''}</b></div>`;
+  };
+  const _nOut=Array.isArray(fl.outLayovers)?fl.outLayovers.length:null, _nBack=Array.isArray(fl.backLayovers)?fl.backLayovers.length:null;
+  const legs = oneway ? _legRow('טיסה',fl.outDep,fl.outArr,_dOut,_outLo,_nOut)
+                      : _legRow('הלוך',fl.outDep,fl.outArr,_dOut,_outLo,_nOut)+_legRow('חזור',fl.backDep,fl.backArr,_dBack,_backLo,_nBack);
+  // The Shabbat checks stay whole; on the card a short coloured summary of
+  // each, which opens to the full times (Yossi: short, but all of it there).
   const _tlvTag = fl._shabV ? `<span class="rtg crit shabv-${fl._shabV.cls}">🕯️🕯️ ${fl._shabV.t}</span>` : '';
   const _destTag = fl._destV ? `<span class="rtg crit destv destv-${fl._destV.cls}">📍 ${fl._destV.t}</span>` : '';
-  const verdict = (_tlvTag||_destTag) ? `<div class="rcrit">${_tlvTag}${_destTag}</div>` : '';
+  const _SHORT={good:'שבת ✓',soft:'ערב שבת ✓',note:'שבת · לבדוק',tight:'שבת · צמוד ⚠',bad:'בשבת ✗'};
+  const _DSHORT={good:'ביעד ✓',note:'ביעד · לבדוק',tight:'ביעד · צמוד ⚠',bad:'ביעד · בשבת ✗'};
+  const _sum = (fl._shabV?`<span class="rtg crit shabv-${fl._shabV.cls}">🕯️🕯️ ${_SHORT[fl._shabV.cls]||'שבת'}</span>`:'')
+             + (fl._destV?`<span class="rtg crit destv destv-${fl._destV.cls}">📍 ${_DSHORT[fl._destV.cls]||'ביעד'}</span>`:'');
+  const verdict = (_tlvTag||_destTag) ? `<details class="fc-v"><summary class="rcrit" title="פירוט השעות">${_sum}<span class="fc-vmore">פירוט ▾</span></summary><div class="rcrit">${_tlvTag}${_destTag}</div></details>` : '';
   const perEuro = fl.price!=null ? Math.round(fl.price/STATE.adults) : null;
   const priceBlock = perEuro!=null
     ? `<div class="v">${curFmt(perEuro)}</div><div class="k">${STATE.adults>1?'לאחד':''}${curRef(perEuro)}${STATE.adults>1?` · סה״כ ${curFmt(fl.price)}`:''}</div>`
@@ -43,8 +55,7 @@ function flightCard(w,fl,dest,kLink,oneway,isBest){
   return `<div class="fcard${isBest?' win':''}${fl._shabV&&fl._shabV.forbidden?' forb':''}">
     <div class="fc-main">
       <div class="fc-carrier">${carr}${stopTxt?` <span class="fc-stop">· ${stopTxt}</span>`:''}</div>
-      ${times?`<div class="fc-times">${times}</div>`:''}
-      ${detail?`<div class="fc-detail">${detail}</div>`:''}
+      ${legs?`<div class="fc-legs">${legs}</div>`:''}
       ${fl.altPrice!=null?`<div class="ralt">זול יותר עם עצירה: ${curFmt(Math.round(fl.altPrice/STATE.adults))}${STATE.adults>1?' לאחד':''}</div>`:''}
       ${verdict}
     </div>
@@ -128,12 +139,18 @@ function windowCard(w,rank,dest){
   if(mixedVis.length) mixedVis = sortFlights(dedupFlights(mixedVis));
   const hiddenCount = (!STATE.allowShabbat) ? allOpts.filter(o=>o && o.price!=null && o._shabV && o._shabV.forbidden && !(o.stops!=null&&o.stops>ms)).length : 0;
   const wkey=w.start+'|'+(w.ret||'');
-  const CAP=5, expanded=_expandedWins.has(wkey), extra=vis.length-CAP;
+  // Dec 2026: the best flight of each date, the others folded (Yossi: short
+  // results, nothing lost). The fold says how many and up to what price.
+  const CAP=1, expanded=_expandedWins.has(wkey), extra=vis.length-CAP;
   const shown = expanded ? vis : vis.slice(0,CAP);
   let cards;
   if(vis.length){
     cards = shown.map((fl,idx)=>flightCard(w,fl,dest,kLink,oneway, rank===1&&idx===0)).join('');
-    if(extra>0) cards += `<div class="wgmore"><span class="c on" data-act="expandwin" data-v="${wkey}" style="font-size:11.5px;padding:5px 13px">${expanded?'הצג פחות ▲':'הצג עוד '+extra+' '+(extra===1?'טיסה':'טיסות')+' ▼'}</span></div>`;
+    if(extra>0){
+      const _hi=vis.slice(1).reduce((m,o)=>(o.price!=null&&o.price>m)?o.price:m,0);
+      const _rng=_hi?` · עד ${curFmt(Math.round(_hi/Math.max(1,STATE.adults||1)))}`:'';
+      cards += `<div class="wgmore"><span class="lnkbtn" data-act="expandwin" data-v="${wkey}">${expanded?'הצג פחות ▲':'עוד '+extra+' '+(extra===1?'טיסה':'טיסות')+' בתאריכים האלה'+_rng+' ▼'}</span></div>`;
+    }
   } else if(isoFam && mixedVis.length){
     const _fam=String(isoFam).replace(/[<>&]/g,'');
     cards = `<div class="fcard"><div class="fc-main"><div class="fc-times" style="color:var(--mut-2)">אין טיסות ${_fam} בלבד בתאריכים אלה</div><div style="margin-top:7px;color:var(--mut-2);font-size:11.5px">${mixedVis.length} ${mixedVis.length===1?'אפשרות':'אפשרויות'} בשילוב עם חברות אחרות — מתחת</div></div><div class="fc-price"><div class="v" style="font-size:16px;color:var(--mut-2)">—</div><div class="k">—</div></div></div>`;
@@ -185,7 +202,7 @@ function windowCard(w,rank,dest){
   return `<div class="wgroup ${rank===1?'win':''}${w._motzei?' motzei':''}${w._priced?'':' pending'}">
     <div class="wghead">
       <span class="wgrank">${w._motzei?'🌙':rank}</span>
-      <div class="wgttl"><bdi><b>${(dest===STATE.destination?destDisplayName():cleanCityName(dest))}</b></bdi> <span class="sm">· <bdi>${c.cc}</bdi></span> · ${oneway?`<bdi>${fmt(w.start)}</bdi> · כיוון אחד →`:`<bdi>${fmt(w.start)}</bdi> → <bdi>${fmt(w.ret)}</bdi> · <bdi>${w.nights} לילות</bdi>`}${seasonLabelHtml(c.cc,dest,w.start,w.ret)}</div>
+      <div class="wgttl"><bdi><b>${(dest===STATE.destination?destDisplayName():cleanCityName(dest))}</b></bdi> <span class="sm">· <bdi>${c.cc}</bdi></span> · ${oneway?`<bdi>${fmt(w.start)}</bdi> · כיוון אחד ←`:`<bdi>${fmt(w.start)}</bdi> ← <bdi>${fmt(w.ret)}</bdi> · <bdi>${w.nights} לילות</bdi>`}${seasonLabelHtml(c.cc,dest,w.start,w.ret)}</div>
       ${headTags.length?`<div class="rcrit wghtags">${headTags.join('')}</div>`:''}
     </div>
     ${calTags.length?`<div class="rtags">${calTags.join('')}</div>`:''}${w.band?bandHtml(w.band):''}
@@ -452,7 +469,7 @@ function saveName(){
   if(STATE.lastSummary) return STATE.lastSummary.slice(0,90); // שאילתה חופשית — שומרים את ה"הבנתי"
   const d=destDisplayName();
   const when=STATE.dateMode==='month'?STATE.months.map(m=>monthLabel(m)).join(','):STATE.dateMode==='exact'?STATE.fromDate:(STATE.fromDate+'–'+STATE.toDate);
-  return d+' · '+when+(STATE.openJaw&&STATE.outAirport?(' →'+STATE.outAirport):'');
+  return d+' · '+when+(STATE.openJaw&&STATE.outAirport?(' ← '+STATE.outAirport):'');
 }
 function doSave(){
   const snap={name:saveName()};
@@ -479,7 +496,7 @@ function loadSearch(i){
   if(s._outCity && s.outAirport) CITY[s.outAirport]=s._outCity;
   // legacy saves (entityId dest, no label/city stored): recover a readable label from the saved name
   if(!STATE.destLabel && _codeEntity(STATE.destination) && s.name){
-    const lbl=s.name.split(' · ').slice(0,-1).join(' · ').replace(/\s*→.*$/,'').trim();
+    const lbl=s.name.split(' · ').slice(0,-1).join(' · ').replace(/\s*[→←].*$/,'').trim();
     if(lbl) STATE.destLabel=lbl;
   }
   STATE.panelOpen=false; renderPanel();
