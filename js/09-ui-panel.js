@@ -96,7 +96,7 @@ function rangeCalendarHtml(){
     const startDow=new Date(firstISO+'T00:00:00Z').getUTCDay();
     let cells='';
     for(let i=0;i<startDow;i++) cells+='<span class="calday empty"></span>';
-    for(let d=1;d<=dim;d++){ cells+=dayCell(hebToISO(hy,hm,d), hebNumeral(d)); }
+    for(let d=1;d<=dim;d++){ cells+=dayCell(hebToISO(hy,hm,d), (typeof TF_EN!=='undefined'&&TF_EN)?d:hebNumeral(d)); }
     const title=HEB_MONTH_NAMES(hy)[hm]+' '+hebNumeral(hy%1000);
     const prevDis=(hebToISO(hy,hm,1)<=todayISO.slice(0,8)+'01' && hebToISO(hy,hm,dim)<todayISO);
     cal=`<div class="calwrap">${toggle}

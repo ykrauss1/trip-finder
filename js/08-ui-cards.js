@@ -239,7 +239,7 @@ function buildPrompt(text){
 - constraints: {"type":"airline","value":"IZ|LY|W4"} או {"type":"noShabbat"}
 - scorers: {"name":"price|novelty|comfort","w":1-5}
 - unsupported: קריטריונים בלי לבנה (חב״ד/ים/כשרות/מלון) — אל תמציא
-- summary: תקציר עברי קצר של מה שהובן
+- summary: ${(typeof TF_EN!=='undefined'&&TF_EN)?'a short summary in English of what was understood (the request may be in English)':'תקציר עברי קצר של מה שהובן'}
 יעדים: בוקרשט=BUH אתונה=ATH סלוניקי=SKG טביליסי=TBS ירוואן=EVN לרנקה=LCA בודפשט=BUD פראג=PRG ברצלונה=BCN "ניו יורק"=JFK מילאנו=MIL רומא=ROM פריז=PAR לונדון=LON.
 דוגמה — "מחפש חופשה מראשון עד חמישי במהלך חודשי החורף" ⇒ {"origin":"TLV","destination":"-","months":["2026-12","2027-01","2027-02"],"startDays":[0],"endDays":[4],"nights":null,"mode":"flights","constraints":[],"scorers":[{"name":"price","w":3}],"unsupported":[],"summary":"חופשה ראשון–חמישי בחורף, לפי מחיר"}
 פלט: {"origin":"TLV","destination":"-","months":[],"startDays":[],"endDays":[],"nights":null,"mode":"flights","avoidPeriods":[],"preferPeriods":[],"constraints":[],"scorers":[],"unsupported":[],"summary":""}
@@ -263,7 +263,7 @@ async function translateLive(text){
   return I;
 }
 function translateLocal(text){
-  const t=text.toLowerCase(),I={origin:"TLV",destination:"-",months:[],startDays:[],endDays:[],nights:null,mode:"flights",avoidPeriods:[],preferPeriods:[],constraints:[],scorers:[],unsupported:[],summary:"(תרגום מקומי) "+text};
+  const t=text.toLowerCase(),I={origin:"TLV",destination:"-",months:[],startDays:[],endDays:[],nights:null,mode:"flights",avoidPeriods:[],preferPeriods:[],constraints:[],scorers:[],unsupported:[],summary:((typeof TF_EN!=='undefined'&&TF_EN)?"(local parsing) ":"(תרגום מקומי) ")+text};
   const has=w=>t.includes(w);
   if(has("ארקיע"))I.constraints.push({type:"airline",value:"IZ"});
   if(has("בלי שבת")||has("ימי חול"))I.constraints.push({type:"noShabbat"});

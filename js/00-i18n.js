@@ -29,6 +29,8 @@ function L(he,en){ return TF_EN ? en : he; }
     // "כ״ח כסלו", "כ״ח כסלו תשפ״ז", "כסלו תשפ״ז" (a calendar title)
     var m=/^([א-ת]{1,3}[׳״"'\u05F3\u05F4][א-ת]?)\s+(.+?)(?:\s+([א-ת]{1,4}[׳״"'\u05F3\u05F4][א-ת]?))?$/.exec(core);
     if(m && !HMON[m[2]] && m[2][0]==='ב' && HMON[m[2].slice(1)]) m[2]=m[2].slice(1);
+    // Adar I / Adar II: the letter after Adar is not a year
+    if(m && /^ב?אדר$/.test(m[2]) && m[3] && /^[אב][׳'\u05F3]$/.test(m[3])){ var dd=gem(m[1]); if(dd&&dd<=30) return dd+' Adar '+(m[3][0]==='א'?'I':'II'); }
     if(m && HMON[m[2]]){ var d=gem(m[1]); if(d&&d<=30){ var y=m[3]?gem(m[3]):null; return d+' '+HMON[m[2]]+(y?' '+(5000+y):''); } }
     m=/^(.+?)\s+([א-ת]{1,4}[׳״"'\u05F3\u05F4][א-ת]?)$/.exec(core);
     if(m && HMON[m[1]]){ var y2=gem(m[2]); if(y2) return HMON[m[1]]+' '+(5000+y2); }
@@ -72,7 +74,7 @@ function L(he,en){ return TF_EN ? en : he; }
   function tr(s){
     if(!HEB.test(s)) return s;
     var lead=s.match(/^\s*/)[0], trail=s.match(/\s*$/)[0], body=s.trim();
-    body=body.replace(/(\d+)ש (\d+)ד׳?/g,'$1h $2m').replace(/(\d+)ד׳/g,'$1 min').replace(/(\d+)ש׳/g,'$1h');
+    body=body.replace(/(\d+)ש (\d+)ד׳?/g,'$1h $2m').replace(/(\d+)ד׳/g,'$1 min').replace(/(\d+)ש׳/g,'$1h').replace(/(\d+)ש(?![\u05D0-\u05EA])/g,'$1h').replace(/(\d+)ד(?![\u05D0-\u05EA])/g,'$1m');
     if(!HEB.test(body)) return lead+body+trail;
     var r=wrap(body,1);
     if(r==null){

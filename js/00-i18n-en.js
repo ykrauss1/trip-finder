@@ -19,6 +19,20 @@ var TF_DICT={
 "ייתכן שקיימות טיסות נוספות שאינן מוחזרות ע\"י המקור":"There may be more flights the source doesn't return",
 "במיוחד חברות קטנות או לואו-קוסט":"especially small or low-cost airlines","כמו":"like","בכל תוצאה":"in every result",
 "כל הטיסות במסלול» מוביל לרשימה המלאה":"All flights on this route\u201d leads to the full list","הצג עוד תוצאות":"Show more results","נותרו":"left",
+
+/* ---- stage 2 ---- */
+"א׳":"Sun","ב׳":"Mon","ג׳":"Tue","ד׳":"Wed","ה׳":"Thu","ו׳":"Fri","ש׳":"Sat","שבת׳":"Sat",
+"לא בהכרח # לילות":"not necessarily # nights","שבוע עמוס":"busy week","לפי אורך":"by length","חברות תעופה":"Airlines","לחץ להצגת חברה אחת בלבד":"click to show one airline only","שילובים יופיעו בנפרד":"combinations show separately",
+"רק ישראליות":"Israeli only","אינן טסות בשבת":"not flying on Shabbat","רק # אחרי":"only # after","עוד # טיסות בחלון זה סמוכות מדי לשבת":"# more flights in this window are too close to Shabbat",
+"עוד # טיסה בחלון זה סמוכה מדי לשבת":"# more flight in this window is too close to Shabbat",
+"הצג פחות":"Show less","מתוך # תומחרו":"of # priced","עד # טיסות/חלון":"up to # flights/window","בקישור":"by link","זולה ב-":"cheaper by ",
+"חזרה ראשון":"back Sun","חזרה שני":"back Mon","חזרה שלישי":"back Tue","חזרה רביעי":"back Wed","חזרה חמישי":"back Thu","חזרה שישי":"back Fri","חזרה שבת":"back on Shabbat",
+"יציאה ראשון":"leaving Sun","יציאה שני":"leaving Mon","יציאה שלישי":"leaving Tue","יציאה רביעי":"leaving Wed","יציאה חמישי":"leaving Thu","יציאה שישי":"leaving Fri","יום יציאה":"departure day",
+"שאמוני מון בלאן":"Chamonix Mont-Blanc","ורבייה":"Verbier","צרמט":"Zermatt","זלצבורג סקי אמאדה":"Salzburg Ski Amadé",
+"חסומים כברירת מחדל":"blocked by default","מסומנים":"marked","חזרה עד":"back by","ימים אחריה":"days after it","יציאה ביום":"leaving on",
+"התחלה":"start","בין":"between","ייתכן שהקריאה נכשלה":"the call may have failed","לא זוהו תקופות":"no periods found","תקופות שזוהו":"periods found",
+"שם החברה כפי שהוא מופיע בתוצאות":"the airline name as it shows in the results","שם לתצוגה בעברית":"display name","ריק":"empty","באנגלית":"in English",
+"מתי כדאי":"when is best","מתי שווה":"when is worth it","בלי טיסות":"no flights","עד יום":"until","מיום":"from","אדר ראשון":"Adar I","אדר שני":"Adar II","עונת הסקי":"the ski season",
 /* ---- header, footer ---- */
 "הטיסה שלך מסונכרנת כהלכה":"your flight, in sync with halacha",
 "טוען תאריך עברי…":"Loading the Hebrew date…",
@@ -328,7 +342,7 @@ var TF_DICT={
 "כניסה":"in","לא הצלחתי להשוות כרגע":"couldn't compare right now","מבקש מכפלה רחבה של שתי הרגליים":"asking for a wide product of both legs",
 "מגבלת קריאות":"call limit","מחיר חלופי = הלוך ליעד # חזור משדה אחר":"alternative price = out to # back from another airport",
 "מנסה שוב":"trying again","נהיגה":"drive","עומס על השרת":"the server is busy","ק״מ":"km",
-"שלב זיהוי":"lookup step","שלב זיהוי נכשל":"lookup step failed","שרת":"server","ש׳":"h",
+"שלב זיהוי":"lookup step","שלב זיהוי נכשל":"lookup step failed","שרת":"server",
 "יעדים":"destinations","מקומי":"local","רשימה מקומית":"local list",
 /* ---- places: countries ---- */
 "ישראל":"Israel","תל אביב":"Tel Aviv","תל אביב · ישראל":"Tel Aviv · Israel","אילת":"Eilat","אילת רמון":"Eilat Ramon","חיפה":"Haifa",
