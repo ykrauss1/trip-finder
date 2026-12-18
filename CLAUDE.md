@@ -36,3 +36,13 @@ here when you set up something the other chats must know.
 - Two names, one site: "Trip Finder" first (for everyone), "Kosher Fly" second (for those who keep
   Shabbat). The header, <title>, meta description and the JSON-LD alternateName carry both.
   A logo for Trip Finder is coming from Yossi.
+
+## English (18.12.2026, stage 1)
+- ?lang=en (or the עברית/English switch in the header, kept in localStorage tf_lang) turns the page
+  left to right and swaps every Hebrew text on screen from the dictionary js/00-i18n-en.js
+  (engine: js/00-i18n.js). The Hebrew code is untouched; a text missing from the dictionary just
+  stays Hebrew. To find them: open with ?lang=en and run tfMiss() in the console.
+- Keys are the Hebrew text with numbers/times/codes/Latin words written "#". A new Hebrew text in
+  the code needs a line in the dictionary.
+- CerviniaLive passes &lang=en|he in kosherFlyUrl.
+- Logo: img/logo-h.png (header), img/icon-*.png (favicon, apple-touch, og:image), from Yossi (Gemini).

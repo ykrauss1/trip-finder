@@ -16,15 +16,27 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://ykrauss1.github.io/trip-finder/">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Trip Finder","alternateName":["Kosher Fly","טריפ פיינדר","קושר פליי","TripFinder","KosherFly"],"url":"https://ykrauss1.github.io/trip-finder/","inLanguage":"he","description":"מנוע חיפוש טיסות בעברית, מסונכרן לשבת ולחגים"}</script>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f1836'/%3E%3Cpath d='M12 35l40-15-7 17 7 17-40-15z' fill='%235fd6b4'/%3E%3C/svg%3E">
+<link rel="alternate" hreflang="he" href="https://ykrauss1.github.io/trip-finder/">
+<link rel="alternate" hreflang="en" href="https://ykrauss1.github.io/trip-finder/?lang=en">
+<link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon-180.png">
+<meta property="og:image" content="https://ykrauss1.github.io/trip-finder/img/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800;900&family=Frank+Ruhl+Libre:wght@500;700&family=Assistant:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script>
+/* Language (Dec 2026): ?lang=en or the saved choice. English turns the page
+   left to right and swaps the texts on screen (js/00-i18n.js). */
+var TF_LANG=(function(){ try{ var q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='he'){ try{localStorage.setItem('tf_lang',q);}catch(e){} return q; }
+  return localStorage.getItem('tf_lang')==='en'?'en':'he'; }catch(e){ return 'he'; } })();
+if(TF_LANG==='en'){ document.documentElement.lang='en'; document.documentElement.dir='ltr';
+  document.title='Trip Finder · Flight search | Kosher Fly · in sync with Shabbat and Yom Tov'; }
 /* ================= גרסת מטמון =================
    בכל פעם שמעדכנים קובץ JS או CSS — מעלים כאן את המספר ב-1 ושומרים.
    זה כל מה שצריך: כל הדפדפנים יביאו מיד את הקבצים החדשים. */
-var APP_VER = '78';
+var APP_VER = '79';
 document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
 // בדיקת-גרסה: אם נטענה גרסה מהמטמון בעוד שבשרת יש חדשה יותר — טען מחדש פעם אחת (עם עוקף-מטמון)
 (function(){ try{
@@ -43,11 +55,12 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
   <div class="topstick" id="topstick">
   <header class="brand">
     <div class="brandl">
-      <h1 dir="ltr">Trip <span class="em">Finder</span></h1>
+      <h1 dir="ltr" class="logoh"><img src="img/logo-h.png" alt="Trip Finder" width="113" height="34"></h1>
       <span class="brandtag"><b dir="ltr" class="brand2">Kosher Fly</b> · הטיסה שלך מסונכרנת כהלכה</span>
     </div>
     <div class="brandr">
       <div class="hebdate" id="hebdate">טוען תאריך עברי…</div>
+      <span class="langsw"><a href="?lang=he" onclick="tfSetLang('he');return false" class="lhe">עברית</a><a href="?lang=en" onclick="tfSetLang('en');return false" class="len" dir="ltr">English</a></span>
       <button id="provBtn" type="button" onclick="tfToggleProvider()" title="החלפת ספק נתוני הטיסות (להשוואה). הבחירה נשמרת אוטומטית." class="provbtn">מקור: Skyscanner (ישן)</button>
     </div>
   </header>
@@ -109,7 +122,7 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
    async=false שומר על סדר הרצה זהה לתגים סטטיים. */
 (function(){
   var av=document.getElementById('appver'); if(av) av.textContent=APP_VER;
-  var files=['01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main'];
+  var files=(TF_LANG==='en'?['00-i18n-en']:[]).concat(['00-i18n','01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main']);
   for(var i=0;i<files.length;i++){
     var s=document.createElement('script');
     s.src='js/'+files[i]+'.js?v='+APP_VER;

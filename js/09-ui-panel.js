@@ -218,7 +218,7 @@ function searchBarHtml(){
   const _skiMode = STATE.destination==='SKI';
   const dtField = _skiMode
     ? `<div class="sfield dtfld" data-act="toggle" title="אורך הטיול ותאריך ההתחלה נקבעים בכוונון"><label>עונה</label><span class="sval"><bdi>⛷️ ינו׳–פבר׳ · ${STATE.skiNights} לילות</bdi></span></div>`
-    : `<div class="sfield dtfld ${p==='dates'?'active':''}" data-act="sbpop" data-v="dates"><label>${STATE.tripType==='oneway'?'תאריך יציאה':'תאריכים'}</label><span class="sval"><bdi dir="rtl">${_dateFieldVal()}</bdi></span>${p==='dates'?`<div class="spop wide" onclick="event.stopPropagation()">${datePopBody()}</div>`:''}</div>`;
+    : `<div class="sfield dtfld ${p==='dates'?'active':''}" data-act="sbpop" data-v="dates"><label>${STATE.tripType==='oneway'?'תאריך יציאה':'תאריכים'}</label><span class="sval"><bdi dir="${typeof TF_EN!=='undefined'&&TF_EN?'ltr':'rtl'}">${_dateFieldVal()}</bdi></span>${p==='dates'?`<div class="spop wide" onclick="event.stopPropagation()">${datePopBody()}</div>`:''}</div>`;
   // passengers
   const pxField=`<div class="sfield paxfld ${p==='pax'?'active':''}" data-act="sbpop" data-v="pax"><label>נוסעים</label><span class="sval"><bdi>${paxSummary()}</bdi></span>${p==='pax'?`<div class="spop" onclick="event.stopPropagation()">${_paxRow('adults','מבוגרים','16+',1,9)}${_paxRow('children','ילדים','2–15',0,8)}${_paxRow('infants','תינוקות','0–2',0,Math.max(1,+STATE.adults))}<div class="paxdone" data-act="sbclose">סיום</div></div>`:''}</div>`;
   const go=`<button class="sgo" data-act="go">🔍 חפש טיסות</button>`;

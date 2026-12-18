@@ -545,3 +545,31 @@ details.fc-v>.rcrit{margin-top:0}
 .topstick.compact{padding-bottom:8px}
 .topstick.compact .panel{margin:0;padding-top:0;padding-bottom:0}
 .topstick.compact .sbar{margin-bottom:0}
+/* logo (Dec 2026) and the language switch */
+.brand h1.logoh{margin:0;line-height:0}
+.brand h1.logoh img{height:38px;width:auto;display:block}
+.topstick.compact .brand h1.logoh img{height:26px}
+.langsw{display:inline-flex;border:1px solid rgba(255,255,255,.28);border-radius:14px;overflow:hidden;font-size:12px}
+.langsw a{color:#cfd8e6;text-decoration:none;padding:3px 9px;line-height:1.3}
+html[lang=he] .langsw .lhe,html[lang=en] .langsw .len{background:rgba(255,255,255,.16);color:#fff;font-weight:700}
+/* Shabbat checks on the card, modern (Yossi 18.12): soft filled pills with no
+   frame, and when opened a clean list with a coloured line at the start. */
+details.fc-v>summary{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+details.fc-v>summary .rtg{border:0!important;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;display:inline-flex;align-items:center;gap:5px;line-height:1.35;box-shadow:none}
+details.fc-v>summary .rtg.shabv-good{background:#E3F4EB;color:#0B6446}
+details.fc-v>summary .rtg.shabv-soft{background:#EAF0F7;color:#2F4560}
+details.fc-v>summary .rtg.shabv-note,details.fc-v>summary .rtg.destv-note{background:#EEE8FA;color:#4B2A91}
+details.fc-v>summary .rtg.shabv-tight,details.fc-v>summary .rtg.destv-tight{background:#FFF0D2;color:#7A4F00}
+details.fc-v>summary .rtg.shabv-bad,details.fc-v>summary .rtg.destv-bad{background:#FDE4E1;color:#A51F14}
+details.fc-v>summary .rtg.destv-good{background:#EEE8FA;color:#4B2A91}
+.fc-vmore{font-size:11.5px;font-weight:600;color:#5B6B82;padding:3px 6px;border-radius:999px}
+details.fc-v>summary:hover .fc-vmore{color:var(--blue);background:#EEF3FF}
+details.fc-v[open]>summary .fc-vmore{opacity:1;color:var(--blue)}
+details.fc-v>div.rcrit{flex-direction:row;flex-wrap:wrap;column-gap:22px;row-gap:0;margin-top:7px;background:#fff;border:1px solid #E3E8EF;border-radius:12px;padding:2px 12px}
+details.fc-v>div.rcrit .rtg{background:transparent!important;border:0!important;border-radius:0;font-size:12px;color:#25364D!important;padding:7px 0;padding-inline-start:10px;position:relative;line-height:1.45}
+details.fc-v>div.rcrit .rtg::before{content:"";position:absolute;inset-inline-start:0;top:9px;bottom:9px;width:3px;border-radius:3px;background:#8A99AE}
+details.fc-v>div.rcrit .rtg.shabv-good::before{background:#12A06F}
+details.fc-v>div.rcrit .rtg.shabv-soft::before{background:#6F86A6}
+details.fc-v>div.rcrit .rtg.shabv-note::before,details.fc-v>div.rcrit .rtg.destv-note::before,details.fc-v>div.rcrit .rtg.destv-good::before{background:#7B5BD0}
+details.fc-v>div.rcrit .rtg.shabv-tight::before,details.fc-v>div.rcrit .rtg.destv-tight::before{background:#D99A13}
+details.fc-v>div.rcrit .rtg.shabv-bad::before,details.fc-v>div.rcrit .rtg.destv-bad::before{background:#D93A2B}

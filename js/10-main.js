@@ -837,7 +837,9 @@ async function loadHebDate(){
       fetch(`${JCAL_URL}?parsha=1&_=${Date.now()}`,{cache:'no-store'})
     ]);
     let s='';
-    if(rc.ok){ const j=await rc.json(); if(j&&j.ok&&j.hebrew){ s=j.hebrew; const ev=(j.events||[]).filter(x=>!/Parashat|Parashas/i.test(x)).map(hebEvName); if(ev.length) s+=' · '+ev.join(' · '); } }
+    if(rc.ok){ const j=await rc.json(); if(j&&j.ok&&j.hebrew){ s=j.hebrew;
+      if(typeof TF_EN!=='undefined'&&TF_EN){ try{ s=new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Jerusalem'}).format(new Date()).replace(/\s*AM$/,''); }catch(e){} }
+      const ev=(j.events||[]).filter(x=>!/Parashat|Parashas/i.test(x)).map(x=>(typeof TF_EN!=='undefined'&&TF_EN)?x:hebEvName(x)); if(ev.length) s+=' · '+ev.join(' · '); } }
     if(rp.ok){ const p=await rp.json(); if(p&&p.ok&&p.il&&p.il.he){
       const norm=s=>s.replace('פרשת ','').replace(/\s*[-\u05BE]\s*/g,'\u05BE');
       const ilName=norm(p.il.he);
