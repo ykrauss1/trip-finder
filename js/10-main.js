@@ -129,6 +129,17 @@ async function fetchLive(I){
   }
   return Object.values(best);
 }
+// Dec 2026 (Yossi): the ski scan's "book" went to Skyscanner and the cheaper-day
+// tip to Kayak - neither is our partner. Both now go to Aviasales through our
+// Travelpayouts marker, like the main cards; the old link stays only when there
+// is no airport code to hand over.
+function _skiBook(f,fallback){
+  const O=(STATE.origin||'').toUpperCase(), D=(f.to||'').toUpperCase();
+  if(!/^[A-Z]{3}$/.test(O)||!/^[A-Z]{3}$/.test(D)||!f.depUTC)
+    return `<a class="book" href="${fallback}" target="_blank" rel="noopener">הזמן ←</a>`;
+  const iso=ms=>(typeof ilISO==='function'?ilISO(ms):new Date(ms).toISOString().slice(0,10));
+  return `<a class="book" href="${aviasalesLink(O,D,iso(f.depUTC),f.retUTC?iso(f.retUTC):null,STATE.adults)}" target="_blank" rel="noopener sponsored" title="Aviasales · קישור שותפים, בלי תוספת למחיר">הזמן ←</a>`;
+}
 function card(f,rank){
   const _yy=ms=>new Date(ms).toISOString().slice(2,10).replace(/-/g,'');
   const gLink = f.retUTC
@@ -147,7 +158,7 @@ function card(f,rank){
     <div class="rbody"><div class="rttl">${f.cityHe} <span class="sm">· ${f.cc} · ${f.alHe}</span></div>
     <div class="rtimes">${times}</div>
     <div class="rtags">${tags.join('')}</div>${f.band?bandHtml(f.band):''}</div>
-    <div class="rprice" data-skip="${f.to}|${f.depUTC}"><div class="v">${curFmt(f.price)}</div><div class="k">מחיר אמת (מטמון)</div><a class="book" href="${gLink}" target="_blank" rel="noopener">הזמן ← סקייסקנר</a></div></div>`;
+    <div class="rprice" data-skip="${f.to}|${f.depUTC}"><div class="v">${curFmt(f.price)}</div><div class="k">מחיר אמת (מטמון)</div>${_skiBook(f,gLink)}</div></div>`;
 }
 let runSeq=0;
 let _directRetrySig=null; // ensures we auto-retry "no direct flights" at most once per unique search
@@ -304,7 +315,7 @@ async function enrichCheaperDays(seq){
       const _O=(STATE.origin||'TLV').toUpperCase();
       const _book=((CITY[dest]&&CITY[dest]._book)||'').toUpperCase();
       const _iata=/^[A-Z]{3}$/.test(_book)?_book:((/^[A-Z]{3}$/.test(dest.toUpperCase()))?dest.toUpperCase():null);
-      const bookUrl=_iata?`https://www.kayak.com/flights/${_O}-${_iata}/${best.date}/${bestRet}`
+      const bookUrl=(_iata&&/^[A-Z]{3}$/.test(_O))?aviasalesLink(_O,_iata,best.date,bestRet,STATE.adults)
         :`https://www.google.com/travel/flights?q=${encodeURIComponent('flights from '+_O+' to '+((STATE.destLabel||dest).split(' · ')[0])+' on '+best.date+' returning '+bestRet)}`;
       slot.innerHTML=`<div class="tipbox">💡 יציאה ב<b>${lbl}</b> (חזרה ${rlbl})${nightsNote} זולה ב-<b>${curFmt(save)}</b> — ${curFmt(best.price)} במקום ${curFmt(cur)}<a class="tipbook" href="${bookUrl}" target="_blank" rel="noopener">הזמן ←</a></div>`;
     }
