@@ -21,6 +21,10 @@
 <link rel="icon" type="image/png" sizes="48x48" href="img/icon-48.png">
 <link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#13233a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trip Finder">
 <meta property="og:image" content="https://ykrauss1.github.io/trip-finder/img/icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +40,9 @@ if(TF_LANG==='en'){ document.documentElement.lang='en'; document.documentElement
 /* ================= גרסת מטמון =================
    בכל פעם שמעדכנים קובץ JS או CSS — מעלים כאן את המספר ב-1 ושומרים.
    זה כל מה שצריך: כל הדפדפנים יביאו מיד את הקבצים החדשים. */
-var APP_VER = '83';
+var APP_VER = '84';
+/* the install prompt can come before js/12-install.js has loaded: keep it */
+window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); window._tfBip=e; if(typeof tfInstallPaint==='function'){ _tfInstallEvt=e; tfInstallPaint(); } });
 document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
 // בדיקת-גרסה: אם נטענה גרסה מהמטמון בעוד שבשרת יש חדשה יותר — טען מחדש פעם אחת (עם עוקף-מטמון)
 (function(){ try{
@@ -60,7 +66,7 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
     </div>
     <div class="brandr">
       <div class="hebdate" id="hebdate">טוען תאריך עברי…</div>
-      <span id="tfAuth" class="authwrap"></span>
+      <span id="tfInstall" class="authwrap"></span><span id="tfAuth" class="authwrap"></span>
       <span class="langsw"><a href="?lang=he" onclick="tfSetLang('he');return false" class="lhe">עברית</a><a href="?lang=en" onclick="tfSetLang('en');return false" class="len" dir="ltr">English</a></span>
       <button id="provBtn" type="button" onclick="tfToggleProvider()" title="החלפת ספק נתוני הטיסות (להשוואה). הבחירה נשמרת אוטומטית." class="provbtn" style="display:none">מקור: Skyscanner (ישן)</button>
     </div>
@@ -123,7 +129,7 @@ document.write('<link rel="stylesheet" href="style.css?v=' + APP_VER + '">');
    async=false שומר על סדר הרצה זהה לתגים סטטיים. */
 (function(){
   var av=document.getElementById('appver'); if(av) av.textContent=APP_VER;
-  var files=(TF_LANG==='en'?['00-i18n-en']:[]).concat(['00-i18n','01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main','11-auth']);
+  var files=(TF_LANG==='en'?['00-i18n-en']:[]).concat(['00-i18n','01-config','02-ui-helpers','03-halacha','04-data','05-ranking','06-api','07-engine','08-ui-cards','09-ui-panel','10-main','11-auth','12-install']);
   for(var i=0;i<files.length;i++){
     var s=document.createElement('script');
     s.src='js/'+files[i]+'.js?v='+APP_VER;

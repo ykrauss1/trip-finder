@@ -53,3 +53,9 @@ here when you set up something the other chats must know.
   Signed in, saved searches sync to table tf_saved (one row per user, RLS own row) via persistSaved.
   SQL in cervinia-data/supabase/sql/cl_google.sql.
 - The data-source button (provBtn) shows only with ?dev=1 (remembered in localStorage tf_dev).
+
+## Install as an app (18.12.2026, v84)
+- manifest.webmanifest + sw.js (network first, last copy only offline; other hosts untouched) +
+  js/12-install.js: the header button "⬇ התקנה" opens Chrome/Edge/Android's install prompt, or on
+  iPhone the Add-to-Home-Screen steps. Hidden inside the installed app. Icons: img/icon-*.png,
+  maskable img/icon-mask-192/512.png. Bump the CACHE name in sw.js only if its rules change.
